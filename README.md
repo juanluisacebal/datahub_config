@@ -11,7 +11,7 @@ Configuración y scripts para levantar [DataHub](https://datahubproject.io/) en 
 | `quickstart/start_datahub.sh` | Arranca DataHub con el compose anterior (puertos de MySQL y Zookeeper remapeados, `ARCH=arm64`). |
 | `backup.sh` | Hace un backup con `datahub docker quickstart --backup`, lo guarda en `$RUTA_BACKUP_DATAHUB/datahub_backup/<AAAA_MM>/` y lo trocea en partes de 50 MB. Con `--menu` permite elegir un backup y reconstruirlo. |
 | `precommit.sh` | Carga `~/.bashrc` y lanza `backup.sh` (pensado para ejecutarse antes de cada commit). |
-| `datahub_backup/` | Submódulo [datahub_backup](https://github.com/juanluisacebal/datahub_backup) con los backups troceados. |
+| `datahub_backup/` | Ya no es submódulo de este repo: por su tamaño (~11,5 GB), [datahub_backup](https://github.com/juanluisacebal/datahub_backup) vive en [key_excluido](https://github.com/juanluisacebal/key_excluido). `backup.sh` sigue escribiendo en `$RUTA_BACKUP_DATAHUB/datahub_backup/`. |
 | `docker-compose.yml` | Compose aparte de Dataiku DSS (puerto 11000). |
 | `telemetry-config.json` | Configuración de telemetría del CLI de DataHub. |
 
