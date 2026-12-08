@@ -1,3 +1,0 @@
-[submodule "datahub_backup"]
-	path = datahub_backup
-	url = https://github.com/juanluisacebal/datahub_backup.git
