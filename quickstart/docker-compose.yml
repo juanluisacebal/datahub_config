@@ -84,7 +84,7 @@ services:
     - DATAHUB_UPGRADE_HISTORY_KAFKA_CONSUMER_GROUP_ID=generic-duhe-consumer-job-client-gms
     - EBEAN_DATASOURCE_DRIVER=com.mysql.jdbc.Driver
     - EBEAN_DATASOURCE_HOST=mysql:3306
-    - EBEAN_DATASOURCE_PASSWORD=datahub
+    - EBEAN_DATASOURCE_PASSWORD=${DATAHUB_MYSQL_PASSWORD:?set DATAHUB_MYSQL_PASSWORD in quickstart/.env}
     - EBEAN_DATASOURCE_URL=jdbc:mysql://mysql:3306/datahub?verifyServerCertificate=false&useSSL=true&useUnicode=yes&characterEncoding=UTF-8
     - EBEAN_DATASOURCE_USERNAME=datahub
     - ELASTICSEARCH_HOST=elasticsearch
@@ -130,7 +130,7 @@ services:
         condition: service_completed_successfully
     environment:
     - EBEAN_DATASOURCE_USERNAME=datahub
-    - EBEAN_DATASOURCE_PASSWORD=datahub
+    - EBEAN_DATASOURCE_PASSWORD=${DATAHUB_MYSQL_PASSWORD:?set DATAHUB_MYSQL_PASSWORD in quickstart/.env}
     - EBEAN_DATASOURCE_HOST=mysql:3306
     - EBEAN_DATASOURCE_URL=jdbc:mysql://mysql:3306/datahub?verifyServerCertificate=false&useSSL=true&useUnicode=yes&characterEncoding=UTF-8
     - EBEAN_DATASOURCE_DRIVER=com.mysql.jdbc.Driver
@@ -207,8 +207,8 @@ services:
     environment:
     - MYSQL_DATABASE=datahub
     - MYSQL_USER=datahub
-    - MYSQL_PASSWORD=datahub
-    - MYSQL_ROOT_PASSWORD=datahub
+    - MYSQL_PASSWORD=${DATAHUB_MYSQL_PASSWORD:?set DATAHUB_MYSQL_PASSWORD in quickstart/.env}
+    - MYSQL_ROOT_PASSWORD=${DATAHUB_MYSQL_ROOT_PASSWORD:?set DATAHUB_MYSQL_ROOT_PASSWORD in quickstart/.env}
     healthcheck:
       interval: 1s
       retries: 5
@@ -230,7 +230,7 @@ services:
     - MYSQL_HOST=mysql
     - MYSQL_PORT=3306
     - MYSQL_USERNAME=datahub
-    - MYSQL_PASSWORD=datahub
+    - MYSQL_PASSWORD=${DATAHUB_MYSQL_PASSWORD:?set DATAHUB_MYSQL_PASSWORD in quickstart/.env}
     - DATAHUB_DB_NAME=datahub
     hostname: mysql-setup
     image: ${DATAHUB_MYSQL_SETUP_IMAGE:-acryldata/datahub-mysql-setup}:${DATAHUB_VERSION:-head}

@@ -1,3 +1,4 @@
 user.props
 .DS_Store
 ~$*
+.env
