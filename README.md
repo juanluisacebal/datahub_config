@@ -19,11 +19,14 @@ Configuración y scripts para levantar [DataHub](https://datahubproject.io/) en 
 
 ```bash
 git clone --recurse-submodules https://github.com/juanluisacebal/datahub_config.git ~/.datahub
+cp ~/.datahub/quickstart/.env.example ~/.datahub/quickstart/.env   # rellenar las contraseñas de MySQL
 export RUTA_BACKUP_DATAHUB="$HOME/.datahub"   # opcional, es el valor por defecto
 ./quickstart/start_datahub.sh                 # arrancar DataHub
 ./backup.sh                                   # crear un backup
 ./backup.sh --menu                            # elegir y reconstruir un backup
 ```
+
+Las contraseñas de MySQL se leen de `quickstart/.env`, que no se sube al repo. Si faltan, el compose no arranca. `backup.sh` solo funciona si la de root es la que trae el quickstart por defecto, porque el CLI de DataHub la lleva fija.
 
 Para reconstruir un backup a mano:
 
